@@ -12,7 +12,7 @@ Projects are organized into separate directories, each representing an independe
 ```text
 terraform/
 |-- aws-high-availability-web-infrastructure/
-|-- aws-static-website-hosting/ (TODO)
+|-- aws-static-website-hosting/
 |-- aws-container-cicd-pipeline/ (TODO)
 |-- aws-serverless-event-driven-app/ (TODO)
 |-- README.md
