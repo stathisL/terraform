@@ -9,6 +9,13 @@ The project uses LocalStack as a local AWS testing environment, allowing infrast
 
 The infrastructure is managed through a reusable Terraform module shared between the LocalStack and AWS environments.
 
+A reusable Terraform module is shared between two independent environments:
+
+- **LocalStack:** Local infrastructure development and testing.
+- **AWS:** Real AWS infrastructure deployment and testing.
+
+Both environments use the same Terraform module without duplicating infrastructure definitions.
+
 ## Architecture
 
 ![Architecture Diagram](./diagrams/diagram1.png)
@@ -23,7 +30,9 @@ The project provisions the following AWS resources:
 - **S3 Bucket Policy:** Allows public read access to website objects.
 - **S3 Objects:** Uploads the HTML website files.
 
-The S3 bucket is configured as a disposable resource for this demonstration.
+The bucket is configured for static website hosting with:
+- `index.html` as the homepage.
+- `error.html` as the custom error document.
 
 ## Technologies Used
 
@@ -89,26 +98,26 @@ Review the proposed changes and confirm by typing `yes`.
 
 ## Testing
 
-### LocalStack
-
-After deployment, retrieve the Terraform outputs:
+After deployment, retrieve the Terraform outputs if needed:
 
 ```bash
 terraform output
 ```
 
+### LocalStack
+
 List the objects uploaded to S3:
 
 ```bash
 aws --endpoint-url=http://localhost:4566 \
-  s3 ls s3://<bucket-name>
+  s3 ls s3://<bucket_name>
 ```
 
 Test the homepage:
 
 ```bash
 curl -i \
-  -H "Host: <bucket-name>.s3-website.localhost.localstack.cloud" \
+  -H "Host: <bucket_name>.s3-website.localhost.localstack.cloud" \
   http://localhost:4566/
 ```
 
@@ -116,15 +125,40 @@ Test the custom error page:
 
 ```bash
 curl -i \
-  -H "Host: <bucket-name>.s3-website.localhost.localstack.cloud" \
+  -H "Host: <bucket_name>.s3-website.localhost.localstack.cloud" \
   http://localhost:4566/nonexistent
 ```
 
-Replace `<bucket-name>` with the bucket name returned by Terraform.
+Replace `<bucket_name>` with the bucket name returned by Terraform.
 
 ### AWS
 
-The AWS environment will be documented separately once the real AWS deployment has been implemented and tested.
+List the objects uploaded to S3:
+
+```bash
+aws s3 ls s3://<bucket_name> --profile_name terrraform-lab
+```
+
+Test the homepage with browser or cmd:
+
+```text
+http://<website_endpoint>
+```
+
+or
+
+```bash
+curl -i http://<website_endpoint>
+```
+
+Test the custom error page:
+
+```bash
+curl -I http://<website_endpoint>/nonexistent
+```
+
+Replace `<bucket_name>` with the bucket name returned by Terraform.
+Replace `<website_endpoint>` with the website endpoint returned by Terraform.
 
 ## Infrastructure State
 
