@@ -6,3 +6,5 @@
 
 *.tfvars
 *.tfvars.json
+
+*.drawio
