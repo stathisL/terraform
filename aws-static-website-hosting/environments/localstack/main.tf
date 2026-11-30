@@ -9,5 +9,5 @@ module "static_site" {
 
   bucket_name = "${var.bucket_prefix}-${random_string.suffix.result}"
 
-  website_directory = "${path.root}/../../static-website"
+  website_directory = abspath("${path.root}/../../static-website")
 }
